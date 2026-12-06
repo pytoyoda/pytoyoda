@@ -5,5 +5,16 @@
   "lockFileMaintenance": { "enabled": true },
   "pre-commit": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "importlib-metadata >=10 requires Python >=3.12; we support 3.10/3.11. httpx 0.29 is incompatible with pytest-httpx.",
+      "matchPackageNames": ["importlib-metadata"],
+      "allowedVersions": "<10"
+    },
+    {
+      "matchPackageNames": ["httpx"],
+      "allowedVersions": "<0.29"
+    }
+  ]
 }
