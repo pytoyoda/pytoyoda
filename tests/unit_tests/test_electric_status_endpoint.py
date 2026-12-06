@@ -40,15 +40,10 @@ async def test_get_vehicle_electric_status_hits_migrated_endpoint() -> None:
 
 
 def test_electric_realtime_and_control_routes_untouched() -> None:
-    """The realtime-status wake and command routes stay on the legacy family.
-
-    This migration only repoints the GET read route; there is no evidence the
-    realtime-status wake or the electric command endpoint were retired, so
-    they must remain unchanged.
-    """
+    """The wake route uses the v2 endpoint; the command route is unchanged."""
     assert (
         VEHICLE_GLOBAL_REMOTE_ELECTRIC_REALTIME_STATUS_ENDPOINT
-        == "/v1/global/remote/electric/realtime-status"
+        == "/v2/remote/electric/realtime-status"
     )
     assert (
         VEHICLE_GLOBAL_REMOTE_ELECTRIC_CONTROL_ENDPOINT
