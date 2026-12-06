@@ -1,6 +1,6 @@
 """Toyota Connected Services API."""
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from typing import Any, TypeVar
 from uuid import UUID, uuid4
 
@@ -125,7 +125,7 @@ class Api:
 
         """
         return {
-            "datetime": str(int(datetime.now(timezone.utc).timestamp() * 1000)),
+            "datetime": str(int(datetime.now(UTC).timestamp() * 1000)),
             "x-correlationid": str(uuid4()),
             "Content-Type": "application/json",
         }
