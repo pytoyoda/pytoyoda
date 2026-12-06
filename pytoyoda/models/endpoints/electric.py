@@ -1,8 +1,8 @@
 """Toyota Connected Services API - Electric Models."""
 
 from dataclasses import dataclass
-from datetime import datetime, time, timedelta, timezone
-from enum import Enum
+from datetime import UTC, datetime, time, timedelta
+from enum import StrEnum
 from typing import Literal, Optional
 
 from pydantic import (
@@ -118,7 +118,7 @@ class ElectricStatusModel(CustomEndpointBaseModel):
         if week_day is None or (start is None and end is None):
             return None
 
-        ref = datetime.now(timezone.utc).astimezone()
+        ref = datetime.now(UTC).astimezone()
         # toyotas api only send back start or end time
         event_time = end or start
         event_dt_today = datetime.combine(
@@ -246,7 +246,7 @@ class ChargingSchedule(CustomEndpointBaseModel):
         if not self.enabled:
             return None
 
-        ref = ref or datetime.now(timezone.utc).astimezone()
+        ref = ref or datetime.now(UTC).astimezone()
 
         start_dt = self._next_start(ref)
         if start_dt is None:
@@ -378,7 +378,7 @@ class ChargingScheduleRequest(BaseModel):
         return self
 
 
-class ReservationChargeType(str, Enum):
+class ReservationChargeType(StrEnum):
     """Command values for setting the next charging start or end event."""
 
     SET_CHARGING_START_TIME = "SET_CHARGING_START_TIME"
@@ -404,7 +404,7 @@ class ReservationCharge(CustomEndpointBaseModel):
     endtime: ChargeTime | None = Field(alias="endTime", default=None)
 
 
-class ChargeCommandType(str, Enum):
+class ChargeCommandType(StrEnum):
     """List of possible next charge commands.
 
     Each value represents a specific command that can be sent to the vehicle.

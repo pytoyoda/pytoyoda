@@ -1,13 +1,13 @@
 """Toyota Connected Services API - Remote Commands Models."""
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import ConfigDict, Field
 
 from pytoyoda.utils.models import CustomEndpointBaseModel
 
 
-class CommandType(str, Enum):
+class CommandType(StrEnum):
     """List of possible remote commands.
 
     Each value represents a specific command that can be sent to the vehicle.

@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Any, ClassVar
 
@@ -186,7 +186,7 @@ class Controller:
         """Check if the current token is valid and not expired."""
         if not self._token_info:
             return False
-        return self._token_info.expiration > datetime.now(timezone.utc)
+        return self._token_info.expiration > datetime.now(UTC)
 
     async def login(self) -> None:
         """Perform initial login if necessary."""
@@ -398,9 +398,7 @@ class Controller:
         )["uuid"]
 
         # Calculate expiration time
-        expiration = datetime.now(timezone.utc) + timedelta(
-            seconds=response_data["expires_in"]
-        )
+        expiration = datetime.now(UTC) + timedelta(seconds=response_data["expires_in"])
 
         # Update token info
         self._token_info = TokenInfo(
