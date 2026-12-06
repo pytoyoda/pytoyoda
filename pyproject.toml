@@ -42,7 +42,7 @@ version = "4.0.2"
 [tool.poetry.dependencies]
 arrow = "^1.1"
 hishel = { version = "^2.0.0", extras = ["httpx"] }
-httpx = "^0.28.0"
+httpx = "^0.29.0"
 importlib-metadata = "^9.0.0"
 langcodes = "^3.1"
 loguru = "^0.8.0"
@@ -54,7 +54,7 @@ pre-commit = "^4.0.0"
 pytest = "^9.0.0"
 pytest-asyncio = "^1.0.0"
 pytest-cov = "^7.0.0"
-pytest-httpx = "^0.36.0"
+respx = "^0.23.0"
 pytest-sugar = "^1.0.0"
 
 [tool.poetry.group.docs.dependencies]

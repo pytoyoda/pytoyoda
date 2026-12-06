@@ -6,8 +6,7 @@ from pathlib import Path
 from typing import List
 
 import pytest
-from conftest import TEST_PASSWORD, TEST_TOKEN, TEST_USER, TEST_UUID
-from pytest_httpx import HTTPXMock
+from conftest import TEST_PASSWORD, TEST_TOKEN, TEST_USER, TEST_UUID, HTTPXMock
 
 from pytoyoda import MyT
 from pytoyoda.controller import Controller, TokenInfo
