@@ -13,7 +13,7 @@ authors = [
             {name = "CM000n", email = "simon.hoerrle@gmail.com"},
             {name = "deejay1", email = "deejay1@srem.org"}
             ]
-requires-python = '>=3.10,<4.0'
+requires-python = '>=3.11,<4.0'
 
 [project.urls]
 homepage = "https://pytoyoda.github.io/pytoyoda/pytoyoda.html"
@@ -31,7 +31,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "Environment :: Console",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

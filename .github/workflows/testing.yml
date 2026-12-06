@@ -13,7 +13,7 @@ jobs:
     name: "Pytest"
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: "ubuntu-latest"
     permissions:
       contents: read
@@ -49,10 +49,10 @@ jobs:
           path: ./pytest-coverage${{ matrix.python-version }}.txt
           retention-days: 1
       - name: "⬆️ Archive PR number"
-        if: github.event_name == 'pull_request' && matrix.python-version == '3.10'
+        if: github.event_name == 'pull_request' && matrix.python-version == '3.11'
         run: echo "${{ github.event.number }}" > pr_number.txt
       - name: "⬆️ Upload PR number"
-        if: github.event_name == 'pull_request' && matrix.python-version == '3.10'
+        if: github.event_name == 'pull_request' && matrix.python-version == '3.11'
         uses: actions/upload-artifact@v7
         with:
           name: pr_number

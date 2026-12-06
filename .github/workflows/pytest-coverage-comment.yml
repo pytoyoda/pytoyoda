@@ -40,18 +40,18 @@ jobs:
       - name: "⤵️ Download pytest junitxml artifact"
         uses: actions/download-artifact@v8
         with:
-          name: pytest3.10
+          name: pytest3.11
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: "⤵️ Download pytest coverage artifact"
         uses: actions/download-artifact@v8
         with:
-          name: pytest-coverage3.10
+          name: pytest-coverage3.11
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: "💬 Add pytest coverage comment to PR"
         uses: MishaKav/pytest-coverage-comment@main
         with:
-          pytest-coverage-path: pytest-coverage3.10.txt
-          junitxml-path: pytest3.10.xml
+          pytest-coverage-path: pytest-coverage3.11.txt
+          junitxml-path: pytest3.11.xml
           issue-number: ${{ steps.pr_number.outputs.number }}
