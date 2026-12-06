@@ -50,14 +50,17 @@ VEHICLE_GLOBAL_REMOTE_REFRESH_STATUS_ENDPOINT = "/v1/remote/status"
 # fenced behind AWS SigV4 -> APIGW-403), mirroring the already-migrated
 # /v1/vehicle/status and /v1/vehicle/climate-* read routes. The MyToyota app
 # reads electric status from /v1/vehicle/electric/status on the plain-******
-# namespace. Only this GET read route is migrated here; the realtime-status
-# wake and command routes are left untouched pending separate evidence they
-# were also retired. Const name kept to avoid churn in api.py.
+# namespace. The realtime-status wake moved to /v2/remote/electric/realtime-status
+# (the old route still answers); the command route is left untouched.
+# Const name kept to avoid churn in api.py.
 VEHICLE_GLOBAL_REMOTE_ELECTRIC_STATUS_ENDPOINT = "/v1/vehicle/electric/status"
 VEHICLE_GLOBAL_REMOTE_ELECTRIC_REALTIME_STATUS_ENDPOINT = (
-    "/v1/global/remote/electric/realtime-status"
+    "/v2/remote/electric/realtime-status"
 )
 VEHICLE_GLOBAL_REMOTE_ELECTRIC_CONTROL_ENDPOINT = "/v1/global/remote/electric/command"
+VEHICLE_GLOBAL_REMOTE_ELECTRIC_SCHEDULE_ENDPOINT = (
+    "/v1/global/remote/electric/charging-schedule"
+)
 VEHICLE_TELEMETRY_ENDPOINT = "/v3/telemetry"
 VEHICLE_NOTIFICATION_HISTORY_ENDPOINT = "/v2/notification/history"
 # Since 2026-09-30 the list endpoint no longer returns per-trip routes (the
