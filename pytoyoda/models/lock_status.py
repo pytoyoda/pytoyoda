@@ -16,7 +16,7 @@ from pytoyoda.models.endpoints.status import (
 from pytoyoda.utils.models import CustomAPIBaseModel
 
 _CLOSED_VALUES = frozenset({"close", "closed"})
-_OPEN_VALUES = frozenset({"open"})
+_OPEN_VALUES = frozenset({"open", "partialopen"})
 _LOCKED_VALUES = frozenset({"locked"})
 _UNLOCKED_VALUES = frozenset({"unlocked"})
 

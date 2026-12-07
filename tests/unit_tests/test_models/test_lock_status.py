@@ -30,10 +30,19 @@ def _door(lock: str | None = None, open_: str | None = None) -> DoorModel:
         (_door(open_="close"), True),
         (_door(open_="closed"), True),
         (_door(open_="open"), False),
+        (_door(open_="partialOpen"), False),
         (_door(open_="wibble"), None),  # unknown enum -> None
         (_door(lock="locked"), None),  # no open_status -> None
     ],
-    ids=["none", "close", "closed", "open", "unknown", "no-open-status"],
+    ids=[
+        "none",
+        "close",
+        "closed",
+        "open",
+        "partial-open",
+        "unknown",
+        "no-open-status",
+    ],
 )
 def test_door_closed(door_model, expected):  # noqa: D103
     assert Door(status=door_model).closed == expected
@@ -107,8 +116,9 @@ def test_rear_door_side_mapping(
         (None, None),
         (ComponentStateModel(status="close"), True),
         (ComponentStateModel(status="open"), False),
+        (ComponentStateModel(status="partialOpen"), False),
     ],
-    ids=["none", "closed", "open"],
+    ids=["none", "closed", "open", "partial-open"],
 )
 def test_window_closed(window_model, expected):  # noqa: D103
     assert Window(status=window_model).closed == expected
