@@ -239,6 +239,19 @@ async def test_send_command_posts_command_body(api):
 
 
 @pytest.mark.asyncio
+async def test_send_command_includes_beep_count(api):
+    await api.send_command(VIN, CommandType.SOUND_HORN, beeps=2)
+
+    api._request_and_parse.assert_awaited_once_with(
+        StatusModel,
+        "POST",
+        VEHICLE_COMMAND_ENDPOINT,
+        vin=VIN,
+        body={"command": "sound-horn", "beepCount": 2},
+    )
+
+
+@pytest.mark.asyncio
 async def test_send_next_charging_command(api):
     command = NextChargeSettings(
         command=ChargeCommandType.CHARGE_NOW,
