@@ -103,7 +103,7 @@ def test_vehicle_type_without_fuel_type_attribute() -> None:
 
 
 def test_missing_vin_raises() -> None:
-    with pytest.raises(ToyotaApiError):
+    with pytest.raises(ToyotaApiError, match="could not be determined"):
         Vehicle(_api(), SimpleNamespace(vin=None))
 
 
