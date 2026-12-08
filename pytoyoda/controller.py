@@ -465,7 +465,9 @@ class Controller:
         backoffs_s = (2, 4, 8)
         response: httpx.Response | None = None
 
-        for attempt in range(len(backoffs_s) + 1):
+        # The loop always leaves via return/break on its last attempt, so the
+        # natural loop exit is unreachable.
+        for attempt in range(len(backoffs_s) + 1):  # pragma: no branch
             response = await self._client.request(
                 method,
                 f"{self._api_base_url}{endpoint}",
