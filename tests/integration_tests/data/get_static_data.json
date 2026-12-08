@@ -623,7 +623,7 @@
   {
     "request": {
       "method": "GET",
-      "url": "https://ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io/v1/global/remote/electric/status",
+      "url": "https://ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io/v1/vehicle/electric/status",
       "headers": [
         ["host", "ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io"],
         ["accept", "*/*"],
@@ -912,7 +912,7 @@
   {
     "request": {
       "method": "GET",
-      "url": "https://ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io/v1/trips?from={trip_date_from}&to={trip_date_to}&route=False&summary=True&limit=1&offset=0",
+      "url": "https://ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io/v1/trips?from={trip_date_from}&to={trip_date_to}&summary=True&limit=1&offset=0",
       "headers": [
         ["host", "ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io"],
         ["accept", "*/*"],

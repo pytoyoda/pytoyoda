@@ -276,7 +276,7 @@ async def test_get_static_data(httpx_mock: HTTPXMock):  # noqa: D103
     assert car.dashboard.fuel_range == 112.654
     assert car.dashboard.battery_range == 33.0
     assert car.dashboard.battery_range_with_ac == 30
-    assert car.dashboard.range == 100
+    assert car.dashboard.range == pytest.approx(142.654)  # fuel + battery (AC)
     assert len(car.dashboard.warning_lights) == 0
 
     # Check location
