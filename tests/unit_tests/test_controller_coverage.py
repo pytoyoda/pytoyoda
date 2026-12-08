@@ -74,7 +74,7 @@ def _no_response_logging(monkeypatch):
 
 
 def _token_payload(audience="aud", uuid="uuid-from-jwt"):
-    id_token = jwt.encode({"uuid": uuid, "aud": audience}, "k", algorithm="HS256")
+    id_token = jwt.encode({"uuid": uuid, "aud": audience}, "k" * 32, algorithm="HS256")
     return {
         "access_token": "new-access",
         "id_token": id_token,
