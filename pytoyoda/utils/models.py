@@ -137,7 +137,8 @@ class CustomEndpointBaseModel(BaseModel):
                 validator = WrapValidator(invalid_to_none)
 
             if get_origin(annotation) is Annotated:
-                cls.__annotations__[name] = Annotated[get_args(annotation), validator]
+                base, *metadata = get_args(annotation)
+                cls.__annotations__[name] = Annotated[(base, *metadata, validator)]
             else:
                 cls.__annotations__[name] = Annotated[annotation, validator]
 

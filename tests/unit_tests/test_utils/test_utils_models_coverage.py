@@ -51,14 +51,15 @@ def test_invalid_scalar_becomes_none():
     assert Wrapper(count="3").count == 3
 
 
-def test_pre_annotated_field_currently_raises_type_error():
-    """Documents current behaviour: the Annotated branch rebuilds the annotation
-    from the unpacked tuple, which typing rejects. Update this test when fixed.
-    """
-    with pytest.raises(TypeError, match="must be a type"):
+def test_pre_annotated_field_keeps_metadata_and_gets_validator():
+    """An already Annotated field keeps its metadata and is still validated."""
 
-        class AnnotatedField(CustomEndpointBaseModel):
-            value: Annotated[int, "meta"] = 0
+    class AnnotatedField(CustomEndpointBaseModel):
+        value: Annotated[int, "meta"] = 0
+
+    assert "meta" in AnnotatedField.model_fields["value"].metadata
+    assert AnnotatedField(value="3").value == 3
+    assert AnnotatedField(value="abc").value is None
 
 
 def test_private_attributes_are_skipped():
