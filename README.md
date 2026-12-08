@@ -2,7 +2,8 @@
 [![PyPI version](https://img.shields.io/pypi/v/pytoyoda?logo=pypi&logoColor=white&label=PyPI)](https://pypi.org/project/pytoyoda/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pytoyoda?logo=python&logoColor=white&label=Python)](https://pypi.org/project/pytoyoda/)
 [![Github Actions Build](https://img.shields.io/github/actions/workflow/status/pytoyoda/pytoyoda/build.yml?logo=github)](https://github.com/pytoyoda/pytoyoda/actions/workflows/build.yml)
-[![Code Coverage](https://img.shields.io/codecov/c/github/pytoyoda/pytoyoda?logo=codecov&logoColor=white)](https://app.codecov.io/github/pytoyoda/pytoyoda/)
+[![Code Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fpytoyoda%2Fpytoyoda%2Fbadges%2Fcoverage.json)](https://github.com/pytoyoda/pytoyoda/actions/workflows/testing.yml)
+[![CodeQL](https://github.com/pytoyoda/pytoyoda/actions/workflows/codeql.yml/badge.svg)](https://github.com/pytoyoda/pytoyoda/actions/workflows/codeql.yml)
 
 # Toyota Connected Services Europe Python module
 
