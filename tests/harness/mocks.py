@@ -31,7 +31,7 @@ def _fake_jwt() -> str:
     """Return a JWT with a uuid claim (pytoyoda decodes id_token and reads .uuid)."""
     return pyjwt.encode(
         {"uuid": "harness-uuid-0001", "sub": "harness", "exp": 9999999999},
-        "harness-secret-not-verified",
+        "harness-secret-not-verified-0123456789",
         algorithm="HS256",
     )
 
