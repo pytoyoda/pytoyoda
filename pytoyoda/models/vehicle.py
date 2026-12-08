@@ -238,12 +238,12 @@ class Vehicle(CustomAPIBaseModel[type[T]]):
                 ),
             ]
         else:
-            raise ToyotaApiError(
-                logger.error(
-                    "The VIN (vehicle identification number) "
-                    "required for the end point request could not be determined"
-                )
+            message = (
+                "The VIN (vehicle identification number) "
+                "required for the end point request could not be determined"
             )
+            logger.error(message)
+            raise ToyotaApiError(message)
         self._endpoint_collect = [
             endpoint for endpoint in self._api_endpoints if endpoint.capable
         ]
