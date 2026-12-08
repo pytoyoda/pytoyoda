@@ -50,6 +50,7 @@ class _SummaryBaseModel(CustomEndpointBaseModel):
         result = self.model_copy(deep=True)
         if other is None:
             return result
+        self_duration, other_duration = result.duration, other.duration
         result.length = add_with_none(result.length, other.length)
         result.duration = add_with_none(result.duration, other.duration)
         result.duration_idle = add_with_none(result.duration_idle, other.duration_idle)
@@ -66,7 +67,18 @@ class _SummaryBaseModel(CustomEndpointBaseModel):
         if result.average_speed is None:
             result.average_speed = other.average_speed
         elif other.average_speed is not None:
-            result.average_speed = (result.average_speed + other.average_speed) / 2.0
+            if self_duration and other_duration:
+                # Weight by driving time so that a long trip counts more than
+                # a short one (and chained additions stay consistent).
+                result.average_speed = (
+                    result.average_speed * self_duration
+                    + other.average_speed * other_duration
+                ) / (self_duration + other_duration)
+            else:
+                # Without durations there is nothing to weight with.
+                result.average_speed = (
+                    result.average_speed + other.average_speed
+                ) / 2.0
         result.length_overspeed = add_with_none(
             result.length_overspeed, other.length_overspeed
         )

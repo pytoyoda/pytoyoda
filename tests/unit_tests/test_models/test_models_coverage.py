@@ -54,12 +54,29 @@ def test_summary_add_countries_other_empty_keeps_left() -> None:
 
 
 def test_summary_add_max_and_average_speed() -> None:
-    """Max speed is the maximum, average speed is the mean of both."""
+    """Max speed is the maximum, average speed the mean when no durations exist."""
     result = _SummaryBaseModel(maxSpeed=100.0, averageSpeed=40.0) + (
         _SummaryBaseModel(maxSpeed=120.0, averageSpeed=60.0)
     )
     assert result.max_speed == 120.0
     assert result.average_speed == 50.0
+
+
+def test_summary_add_average_speed_is_weighted_by_duration() -> None:
+    """A longer period counts more towards the average speed."""
+    result = _SummaryBaseModel(duration=3600, averageSpeed=100.0) + (
+        _SummaryBaseModel(duration=1200, averageSpeed=20.0)
+    )
+    assert result.average_speed == 80.0
+    assert result.duration == 4800
+
+
+def test_summary_add_average_speed_weighting_is_associative() -> None:
+    """Chaining additions gives the same average regardless of grouping."""
+    a = _SummaryBaseModel(duration=3600, averageSpeed=100.0)
+    b = _SummaryBaseModel(duration=1200, averageSpeed=20.0)
+    c = _SummaryBaseModel(duration=600, averageSpeed=50.0)
+    assert (a + b + c).average_speed == pytest.approx((a + (b + c)).average_speed)
 
 
 def test_summary_add_speeds_left_none_takes_right() -> None:
