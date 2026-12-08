@@ -35,6 +35,7 @@ jobs:
         run: "poetry install"
       - name: "🚀 Run pytest with coverage"
         run: |
+          set -o pipefail
           poetry run pytest --junitxml=pytest${{ matrix.python-version }}.xml --cov-report=term-missing:skip-covered --cov-report=xml --cov=pytoyoda | tee pytest-coverage${{ matrix.python-version }}.txt
       - name: "⬆️ Archive pytest junitxml results"
         uses: actions/upload-artifact@v7
