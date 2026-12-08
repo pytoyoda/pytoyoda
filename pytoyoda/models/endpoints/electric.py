@@ -435,6 +435,6 @@ class NextChargeSettings(CustomEndpointBaseModel):
 
 
 # Resolve forward references for Pydantic models that reference each other
-ChargingSchedule.update_forward_refs()
-ReservationCharge.update_forward_refs()
-ElectricStatusModel.update_forward_refs()
+ChargingSchedule.model_rebuild()
+ReservationCharge.model_rebuild()
+ElectricStatusModel.model_rebuild()
