@@ -35,7 +35,7 @@ jobs:
         run: "poetry install"
       - name: "🚀 Run pytest with coverage"
         run: |
-          poetry run pytest --junitxml=pytest${{ matrix.python-version }}.xml --cov-report=term-missing:skip-covered --cov=pytoyoda | tee pytest-coverage${{ matrix.python-version }}.txt
+          poetry run pytest --junitxml=pytest${{ matrix.python-version }}.xml --cov-report=term-missing:skip-covered --cov-report=xml --cov=pytoyoda | tee pytest-coverage${{ matrix.python-version }}.txt
       - name: "⬆️ Archive pytest junitxml results"
         uses: actions/upload-artifact@v7
         with:
@@ -48,6 +48,13 @@ jobs:
           name: pytest-coverage${{ matrix.python-version }}
           path: ./pytest-coverage${{ matrix.python-version }}.txt
           retention-days: 1
+      - name: "📊 Upload coverage to Codecov"
+        if: matrix.python-version == '3.11'
+        uses: "codecov/codecov-action@v7"
+        with:
+          files: ./coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
       - name: "⬆️ Archive PR number"
         if: github.event_name == 'pull_request' && matrix.python-version == '3.11'
         run: echo "${{ github.event.number }}" > pr_number.txt
