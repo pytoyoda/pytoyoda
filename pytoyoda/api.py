@@ -492,7 +492,12 @@ class Api:
             Model containing status of the command request
 
         """
-        remote_command = RemoteCommandModel(beep_count=beeps, command=command)
+        # The model only accepts its field alias ("beepCount"). Only send it
+        # when a beep count was requested, so other commands stay unchanged.
+        payload: dict[str, Any] = {"command": command}
+        if beeps:
+            payload["beepCount"] = beeps
+        remote_command = RemoteCommandModel.model_validate(payload)
         return await self._request_and_parse(
             StatusModel,
             "POST",
