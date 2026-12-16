@@ -1,7 +1,12 @@
 """Toyota Connected Services API constants."""
 
 # Misc
-CLIENT_VERSION = "2.14.0"
+# The gateway checks both: since 2026-12-16 it rejects requests without
+# x-osname ("Missing required field: x-osname") and rejects older app versions
+# ("2.14.0 is not allowed"). CLIENT_VERSION is also the HMAC key for
+# x-client-ref. See https://github.com/pytoyoda/pytoyoda/issues/378.
+CLIENT_VERSION = "2.26.1"
+CLIENT_OS_NAME = "Android"
 
 # API URLs
 API_BASE_URL = "HTTPS://ctpa-oneapi.tceu-ctp-prd.toyotaconnectedeurope.io"
