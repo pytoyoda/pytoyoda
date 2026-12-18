@@ -337,7 +337,23 @@ def test_ev_range_with_ac_variants() -> None:
     assert _status(evRangeWithAc={"value": 1}).ev_range_with_ac is None
 
 
-def test_active_scheduled_charging_picks_earliest_enabled() -> None:
+def _freeze_now(monkeypatch: pytest.MonkeyPatch, frozen: datetime) -> None:
+    """Make ``datetime.now()`` in the electric status module return ``frozen``."""
+
+    class _FrozenDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):  # noqa: ANN001, ANN206
+            return frozen.astimezone(tz) if tz else frozen.replace(tzinfo=None)
+
+    monkeypatch.setattr("pytoyoda.models.electric_status.datetime", _FrozenDatetime)
+
+
+def test_active_scheduled_charging_picks_earliest_enabled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Midnight, so both 03:00 and 05:00 are still ahead regardless of runner time.
+    _freeze_now(monkeypatch, datetime(2025, 1, 6, 0, 0, tzinfo=UTC))
+
     def sched(i: int, enabled: bool, hour: int) -> dict:
         return {
             "id": i,
