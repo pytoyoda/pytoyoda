@@ -76,3 +76,33 @@ def test_prepare_headers_client_ref_matches_app_version():
     assert headers["x-client-ref"] == generate_hmac_sha256(
         CLIENT_VERSION, controller._uuid
     )
+
+
+def test_prepare_headers_client_version_override_keeps_headers_consistent():
+    controller = _controller_with_valid_token(
+        client_version="9.9.9", client_os_name="iOS"
+    )
+
+    headers = controller._prepare_headers()
+
+    assert headers["x-appversion"] == "9.9.9"
+    assert headers["x-osname"] == "iOS"
+    assert headers["x-client-ref"] == generate_hmac_sha256("9.9.9", controller._uuid)
+
+
+def test_prepare_headers_client_version_from_env(monkeypatch):
+    monkeypatch.setenv("PYTOYODA_CLIENT_VERSION", "8.8.8")
+    monkeypatch.setenv("PYTOYODA_CLIENT_OS_NAME", "iOS")
+
+    headers = _controller_with_valid_token()._prepare_headers()
+
+    assert headers["x-appversion"] == "8.8.8"
+    assert headers["x-osname"] == "iOS"
+
+
+def test_prepare_headers_constructor_argument_beats_env(monkeypatch):
+    monkeypatch.setenv("PYTOYODA_CLIENT_VERSION", "8.8.8")
+
+    headers = _controller_with_valid_token(client_version="7.7.7")._prepare_headers()
+
+    assert headers["x-appversion"] == "7.7.7"

@@ -51,6 +51,8 @@ class MyT:
         brand: str = "T",
         controller_class: type[Controller] = Controller,
         http_client: httpx.AsyncClient | None = None,
+        client_version: str | None = None,
+        client_os_name: str | None = None,
     ) -> None:
         """Initialize the Toyota Connected Services client.
 
@@ -69,6 +71,13 @@ class MyT:
                 for it, and the caller is responsible for closing it
                 themselves. When omitted (the default), behavior is
                 unchanged: a client is constructed and managed internally.
+            client_version: Optional app version sent as `x-appversion` (and
+                used for `x-client-ref`). Overrides the
+                `PYTOYODA_CLIENT_VERSION` environment variable and the
+                built-in default.
+            client_os_name: Optional value for `x-osname`. Overrides the
+                `PYTOYODA_CLIENT_OS_NAME` environment variable and the
+                built-in default.
 
         Raises:
             ToyotaInvalidUsernameError: If username is invalid or missing @ symbol
@@ -78,12 +87,23 @@ class MyT:
             msg = "Invalid username format. Must be a valid email address."
             raise ToyotaInvalidUsernameError(msg)
 
+        # Only forward overrides that were set, so custom controller classes
+        # without these parameters keep working.
+        overrides = {
+            k: v
+            for k, v in (
+                ("client_version", client_version),
+                ("client_os_name", client_os_name),
+            )
+            if v is not None
+        }
         self._api = Api(
             controller_class(
                 username=username,
                 password=password,
                 brand=brand,
                 http_client=http_client,
+                **overrides,
             ),
         )
         self._use_metric = use_metric

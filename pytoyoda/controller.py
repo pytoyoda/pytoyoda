@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -89,13 +90,15 @@ class Controller:
     # Class variable for token cache
     _TOKEN_CACHE: ClassVar[dict[str, TokenInfo]] = {}
 
-    def __init__(
+    def __init__(  # noqa: PLR0913, PLR0917
         self,
         username: str,
         password: str,
         brand: str = "T",
         timeout: int = 60,
         http_client: httpx.AsyncClient | None = None,
+        client_version: str | None = None,
+        client_os_name: str | None = None,
     ) -> None:
         """Initialize Controller class.
 
@@ -115,8 +118,27 @@ class Controller:
                 caller is responsible for closing it themselves. When
                 omitted (the default), behavior is unchanged: a client is
                 lazily constructed and managed internally.
+            client_version: App version announced in `x-appversion`. It also
+                keys the `x-client-ref` HMAC, so both headers always stay
+                consistent. Falls back to the `PYTOYODA_CLIENT_VERSION`
+                environment variable, then to `CLIENT_VERSION`. Useful when
+                the gateway raises its minimum supported app version before
+                a new release is available.
+            client_os_name: Value for `x-osname`. Falls back to the
+                `PYTOYODA_CLIENT_OS_NAME` environment variable, then to
+                `CLIENT_OS_NAME`.
 
         """
+        self._client_version: str = (
+            client_version
+            or os.environ.get("PYTOYODA_CLIENT_VERSION")
+            or CLIENT_VERSION
+        )
+        self._client_os_name: str = (
+            client_os_name
+            or os.environ.get("PYTOYODA_CLIENT_OS_NAME")
+            or CLIENT_OS_NAME
+        )
         self._username: str = username
         self._password: str = password
         self._brand: str = brand
@@ -540,10 +562,10 @@ class Controller:
             "API_KEY": "tTZipv6liF74PwMfk9Ed68AQ0bISswwf3iHQdqcF",
             "x-guid": self._uuid,
             "guid": self._uuid,
-            "x-client-ref": generate_hmac_sha256(CLIENT_VERSION, self._uuid),
+            "x-client-ref": generate_hmac_sha256(self._client_version, self._uuid),
             "x-correlationid": str(uuid4()),
-            "x-appversion": CLIENT_VERSION,
-            "x-osname": CLIENT_OS_NAME,
+            "x-appversion": self._client_version,
+            "x-osname": self._client_os_name,
             "x-channel": "ONEAPP",
             "x-brand": brand,
             "x-region": region,
