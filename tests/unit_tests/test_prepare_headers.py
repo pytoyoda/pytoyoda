@@ -2,7 +2,9 @@
 
 from datetime import datetime, timedelta, timezone
 
+from pytoyoda.const import CLIENT_OS_NAME, CLIENT_VERSION
 from pytoyoda.controller import Controller, TokenInfo
+from pytoyoda.utils.helpers import generate_hmac_sha256
 
 VALID_USERNAME = "user@example.com"
 VALID_PASSWORD = "securepassword123"
@@ -45,3 +47,32 @@ def test_prepare_headers_x_user_region_present_with_vin_and_extra_headers():
     assert headers["x-user-region"] == headers["x-region"]
     assert headers["vin"] == "TESTVIN1234567890"
     assert headers["x-foo"] == "bar"
+
+
+def test_prepare_headers_includes_x_osname():
+    """The gateway rejects any request without x-osname since 2026-12-16.
+
+    APIGW-403 "Missing required field: x-osname". See
+    https://github.com/pytoyoda/pytoyoda/issues/378.
+    """
+    controller = _controller_with_valid_token()
+
+    headers = controller._prepare_headers()
+
+    assert headers["x-osname"] == CLIENT_OS_NAME
+
+
+def test_prepare_headers_client_ref_matches_app_version():
+    """x-client-ref is keyed on the same version that x-appversion announces.
+
+    The gateway rejects outdated app versions ("2.14.0 is not allowed"), so the
+    version is bumped in one place and both headers must follow it.
+    """
+    controller = _controller_with_valid_token()
+
+    headers = controller._prepare_headers()
+
+    assert headers["x-appversion"] == CLIENT_VERSION
+    assert headers["x-client-ref"] == generate_hmac_sha256(
+        CLIENT_VERSION, controller._uuid
+    )
